@@ -1,0 +1,27 @@
+GPU: NVIDIA GeForce RTX 5060, 8150 MiB
+sdpa_flash bf16 B=1 N= 1024 fwd=0.057ms bwd=0.147ms fwdMiB=1
+sdpa_flash bf16 B=1 N= 2048 fwd=0.161ms bwd=0.381ms fwdMiB=2
+sdpa_flash bf16 B=1 N= 4096 fwd=0.522ms bwd=1.231ms fwdMiB=4
+sdpa_flash bf16 B=1 N= 8192 fwd=1.885ms bwd=4.572ms fwdMiB=8
+sdpa_flash bf16 B=1 N=16384 fwd=7.105ms bwd=17.677ms fwdMiB=17
+sdpa_flash bf16 B=8 N= 1024 fwd=0.270ms bwd=0.900ms fwdMiB=8
+sdpa_flash bf16 B=8 N= 2048 fwd=0.952ms bwd=2.904ms fwdMiB=17
+sdpa_flash bf16 B=8 N= 4096 fwd=3.596ms bwd=10.011ms fwdMiB=33
+sdpa_flash bf16 B=8 N= 8192 fwd=14.018ms bwd=37.251ms fwdMiB=66
+sdpa_flash bf16 B=8 N=16384 fwd=55.285ms bwd=143.277ms fwdMiB=132
+sdpa_flash fp16 B=1 N= 1024 fwd=0.056ms bwd=0.140ms fwdMiB=1
+sdpa_flash fp16 B=1 N= 2048 fwd=0.162ms bwd=0.382ms fwdMiB=2
+sdpa_flash fp16 B=1 N= 4096 fwd=0.525ms bwd=1.237ms fwdMiB=4
+sdpa_flash fp16 B=1 N= 8192 fwd=1.914ms bwd=4.628ms fwdMiB=8
+sdpa_flash fp16 B=1 N=16384 fwd=7.162ms bwd=17.935ms fwdMiB=17
+sdpa_flash fp16 B=8 N= 1024 fwd=0.271ms bwd=0.901ms fwdMiB=8
+sdpa_flash fp16 B=8 N= 2048 fwd=0.956ms bwd=2.917ms fwdMiB=17
+sdpa_flash fp16 B=8 N= 4096 fwd=3.628ms bwd=10.133ms fwdMiB=33
+sdpa_flash fp16 B=8 N= 8192 fwd=14.066ms bwd=37.341ms fwdMiB=66
+sdpa_flash fp16 B=8 N=16384 fwd=55.303ms bwd=143.337ms fwdMiB=132
+# Summary
+
+- bf16 B=1 sdpa_flash: training-memory exponent p = 1.00
+- bf16 B=8 sdpa_flash: training-memory exponent p = 1.00
+- fp16 B=1 sdpa_flash: training-memory exponent p = 1.00
+- fp16 B=8 sdpa_flash: training-memory exponent p = 1.00

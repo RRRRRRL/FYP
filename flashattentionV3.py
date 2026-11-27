@@ -327,6 +327,8 @@ def bench_one(fn, B, H, N, D, dtype, causal, args):
 
 def run_sweep(args, out_dir):
     impls = get_baselines()
+    if args.only:
+        impls = {k: v for k, v in impls.items() if k in args.only}
     rows = []
     for dname in args.dtypes:
         for B in args.batches:
@@ -416,6 +418,7 @@ def main():
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--skip-correctness", action="store_true")
     ap.add_argument("--out", default="results/v3")
+    ap.add_argument("--only", nargs="+", default=None)
     args = ap.parse_args()
     if args.quick:
         args.seqs, args.batches, args.reps, args.warmup, args.dtypes = [1024, 2048], [1], 10, 3, ["bf16"]
