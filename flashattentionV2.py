@@ -4,7 +4,6 @@ FLASH ATTENTION IMPLEMENTATION - FINAL YEAR PROJECT
 ====================================================================
 Forward + Backward pass implementation comparing Standard Attention
 vs Flash Attention on NVIDIA RTX 5060.
-
 Includes:
     1. Standard Attention (forward, autograd-differentiable)
     2. Flash Attention forward kernel (Triton) - tiling + online softmax
@@ -13,14 +12,6 @@ Includes:
     5. Correctness verification (forward outputs + backward gradients)
     6. Benchmarking (forward-only latency/memory + forward+backward)
     7. Visualization (plots for report)
-
-Reference:
-    Dao et al., "FlashAttention: Fast and Memory-Efficient Exact
-    Attention with IO-Awareness", 2022. https://arxiv.org/abs/2205.14135
-    (Algorithm 1: forward, Algorithm 2: backward)
-
-Author: <Your Name>
-Course: <Your Course / FYP Title>
 ====================================================================
 """
 
@@ -39,17 +30,10 @@ from tabulate import tabulate
 
 
 # ====================================================================
-# SECTION 1: STANDARD ATTENTION (fully differentiable via PyTorch autograd)
+# SECTION 1: STANDARD ATTENTION 
 # ====================================================================
 
 def standard_attention(Q, K, V, mask=None):
-    """
-    Standard scaled dot-product attention: Softmax(QK^T / sqrt(d)) V
-
-    Materializes the full (N x N) attention matrix -> O(N^2) memory.
-    Backward pass is handled automatically by PyTorch autograd since
-    this is built entirely from differentiable torch ops.
-    """
     d_k = Q.size(-1)
     scores = torch.matmul(Q, K.transpose(-2, -1)) / math.sqrt(d_k)
 
@@ -87,12 +71,6 @@ def _flash_attn_fwd_kernel(
     BLOCK_DMODEL: tl.constexpr,
     scale,
 ):
-    """
-    Flash Attention forward kernel using tiling + online softmax.
-    Streams over K/V blocks without ever materializing the full
-    N x N score matrix. Stores L = logsumexp per row for use in
-    the backward pass (avoids recomputing normalization there).
-    """
     start_m = tl.program_id(0)
     off_hz = tl.program_id(1)
     off_z = off_hz // H
@@ -151,12 +129,8 @@ def _flash_attn_fwd_kernel(
 
 
 def flash_attention_forward(Q, K, V, block_m=64, block_n=64):
-    """
-    Flash Attention forward pass. Returns both the output AND the
-    logsumexp tensor L (needed if you plan to call backward()).
-    """
     B, H, N, D = Q.shape
-    assert D in (16, 32, 64, 128), "head_dim should be a power of 2 (16/32/64/128)"
+    assert D in (16, 32, 64, 128)
 
     O = torch.empty_like(Q)
     L = torch.empty((B * H, N), device=Q.device, dtype=torch.float32)
@@ -178,7 +152,6 @@ def flash_attention_forward(Q, K, V, block_m=64, block_n=64):
 
 
 def flash_attention(Q, K, V, block_m=64, block_n=64):
-    """Convenience wrapper: forward-only, no grad tracking, returns just O."""
     O, _ = flash_attention_forward(Q, K, V, block_m, block_n)
     return O
 
@@ -302,17 +275,6 @@ def _flash_attn_bwd_kernel(
 
 
 def flash_attention_backward(dO, Q, K, V, O, L, block_m=64, block_n=64):
-    """
-    Flash Attention backward pass wrapper.
-
-    Args:
-        dO: gradient of loss w.r.t. output, same shape as O
-        Q, K, V, O: saved tensors from the forward pass
-        L: logsumexp tensor saved from the forward pass
-
-    Returns:
-        dQ, dK, dV: gradients, same shape/dtype as Q, K, V
-    """
     B, H, N, D = Q.shape
     scale = 1.0 / math.sqrt(D)
 
@@ -394,10 +356,6 @@ def check_forward_correctness(seq_len=1024, batch=2, heads=8, head_dim=64, devic
 
 
 def check_backward_correctness(seq_len=512, batch=2, heads=4, head_dim=64, device="cuda"):
-    """
-    Verify Flash Attention gradients (dQ, dK, dV) match those produced by
-    autograd on the standard attention implementation.
-    """
     torch.manual_seed(0)
     Q0 = torch.randn(batch, heads, seq_len, head_dim, device=device, dtype=torch.float16)
     K0 = torch.randn(batch, heads, seq_len, head_dim, device=device, dtype=torch.float16)
@@ -473,10 +431,6 @@ def benchmark_forward(fn, Q, K, V, warmup=10, iters=50):
 
 
 def benchmark_fwd_bwd(fn, Q, K, V, warmup=10, iters=30):
-    """
-    Time a full forward + backward cycle (mimics one training step's
-    attention cost). fn must return a differentiable output tensor.
-    """
     def step():
         Q.grad = None
         K.grad = None
@@ -500,7 +454,6 @@ def benchmark_fwd_bwd(fn, Q, K, V, warmup=10, iters=30):
 
 
 def memory_fwd_bwd(fn, Q, K, V):
-    """Peak memory usage across one forward+backward cycle."""
     torch.cuda.reset_peak_memory_stats()
     Q.grad = None
     K.grad = None
@@ -521,11 +474,6 @@ def run_benchmark(
     dtype=torch.float16,
     include_backward=True,
 ):
-    """
-    Benchmarks Standard vs Flash Attention across sequence lengths.
-    Measures both forward-only and (optionally) forward+backward
-    latency/memory. Returns a pandas DataFrame.
-    """
     assert torch.cuda.is_available(), "CUDA GPU required (RTX 5060)"
     print(f"Running on: {torch.cuda.get_device_name(0)}\n")
 

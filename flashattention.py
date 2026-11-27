@@ -11,13 +11,6 @@ Includes:
     3. Correctness verification
     4. Benchmarking (latency + memory)
     5. Visualization (plots for report)
-
-Reference:
-    Dao et al., "FlashAttention: Fast and Memory-Efficient Exact 
-    Attention with IO-Awareness", 2022. https://arxiv.org/abs/2205.14135
-
-Author: <Your Name>
-Course: <Your Course / FYP Title>
 ====================================================================
 """
 
@@ -41,18 +34,6 @@ from tabulate import tabulate
 # ====================================================================
 
 def standard_attention(Q, K, V, mask=None):
-    """
-    Standard scaled dot-product attention: Softmax(QK^T / sqrt(d)) V
-
-    Materializes the full (N x N) attention matrix -> O(N^2) memory.
-
-    Args:
-        Q, K, V: (batch, heads, seq_len, head_dim)
-        mask: optional attention mask
-
-    Returns:
-        output: (batch, heads, seq_len, head_dim)
-    """
     d_k = Q.size(-1)
     scores = torch.matmul(Q, K.transpose(-2, -1)) / math.sqrt(d_k)
 
@@ -91,12 +72,6 @@ def _flash_attn_fwd_kernel(
     BLOCK_DMODEL: tl.constexpr,
     scale,
 ):
-    """
-    Flash Attention forward kernel using tiling + online softmax.
-    Each program instance processes one BLOCK_M query block for one
-    (batch, head) pair, streaming over K/V blocks without ever
-    materializing the full N x N score matrix.
-    """
     start_m = tl.program_id(0)
     off_hz = tl.program_id(1)
     off_z = off_hz // H
@@ -154,16 +129,6 @@ def _flash_attn_fwd_kernel(
 
 
 def flash_attention(Q, K, V, block_m=64, block_n=64):
-    """
-    Flash Attention forward pass wrapper.
-
-    Args:
-        Q, K, V: (batch, heads, seq_len, head_dim), contiguous,
-                 fp16/bf16 recommended for best performance.
-
-    Returns:
-        output: (batch, heads, seq_len, head_dim)
-    """
     B, H, N, D = Q.shape
     assert D in (16, 32, 64, 128), "head_dim should be a power of 2 (16/32/64/128)"
 
@@ -201,11 +166,6 @@ def flash_attention_with_memory_tracking(Q, K, V, block_m=64, block_n=64):
 # ====================================================================
 
 def check_correctness(seq_len=1024, batch=2, heads=8, head_dim=64, device="cuda"):
-    """
-    Verify Flash Attention output numerically matches standard attention.
-    Flash Attention is a mathematically EXACT algorithm (not an
-    approximation), so outputs should match within fp16 tolerance.
-    """
     torch.manual_seed(0)
     Q = torch.randn(batch, heads, seq_len, head_dim, device=device, dtype=torch.float16)
     K = torch.randn(batch, heads, seq_len, head_dim, device=device, dtype=torch.float16)
@@ -256,10 +216,6 @@ def run_benchmark(
     device="cuda",
     dtype=torch.float16,
 ):
-    """
-    Benchmarks Standard vs Flash Attention across sequence lengths.
-    Returns a pandas DataFrame with latency, memory, and speedup stats.
-    """
     assert torch.cuda.is_available(), "CUDA GPU required (RTX 5060)"
     print(f"Running on: {torch.cuda.get_device_name(0)}\n")
 
