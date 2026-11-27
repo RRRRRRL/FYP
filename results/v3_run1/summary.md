@@ -1,0 +1,28 @@
+# Summary
+
+- bf16 B=1 flex: training-memory exponent p = 1.00
+- bf16 B=1 math: training-memory exponent p = 1.98
+- bf16 B=1 triton: training-memory exponent p = 1.00
+- bf16 B=1 N=1024: fwd speedup vs math 32.57x, bwd 6.56x
+- bf16 B=1 N=2048: fwd speedup vs math 31.55x, bwd 7.86x
+- bf16 B=1 N=4096: fwd speedup vs math 35.58x, bwd 8.48x
+- bf16 B=1 N=8192: fwd speedup vs math 37.88x, bwd 30.96x
+- bf16 B=8 flex: training-memory exponent p = 1.00
+- bf16 B=8 math: training-memory exponent p = 1.97
+- bf16 B=8 triton: training-memory exponent p = 1.00
+- bf16 B=8 N=1024: fwd speedup vs math 32.27x, bwd 7.89x
+- bf16 B=8 N=2048: fwd speedup vs math 36.54x, bwd 8.41x
+- bf16 B=8 N=4096: fwd speedup vs math 181.44x, bwd 201.90x
+- fp16 B=1 flex: training-memory exponent p = 1.00
+- fp16 B=1 math: training-memory exponent p = 1.98
+- fp16 B=1 triton: training-memory exponent p = 1.00
+- fp16 B=1 N=1024: fwd speedup vs math 22.17x, bwd 5.58x
+- fp16 B=1 N=2048: fwd speedup vs math 31.44x, bwd 7.87x
+- fp16 B=1 N=4096: fwd speedup vs math 35.49x, bwd 8.51x
+- fp16 B=1 N=8192: fwd speedup vs math 37.70x, bwd 26.15x
+- fp16 B=8 flex: training-memory exponent p = 1.00
+- fp16 B=8 math: training-memory exponent p = 1.97
+- fp16 B=8 triton: training-memory exponent p = 1.00
+- fp16 B=8 N=1024: fwd speedup vs math 32.19x, bwd 7.90x
+- fp16 B=8 N=2048: fwd speedup vs math 36.33x, bwd 8.40x
+- fp16 B=8 N=4096: fwd speedup vs math 170.69x, bwd 194.83x

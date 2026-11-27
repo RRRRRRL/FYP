@@ -1,0 +1,107 @@
+GPU: NVIDIA GeForce RTX 5060, 8150 MiB
+[correctness] torch.float32 N=127 causal=False max_err=5.96e-07 PASS
+[correctness] torch.float32 N=127 causal=True max_err=5.96e-07 PASS
+[correctness] torch.float32 N=512 causal=False max_err=4.77e-07 PASS
+[correctness] torch.float32 N=512 causal=True max_err=5.66e-07 PASS
+[correctness] torch.float32 N=2048 causal=False max_err=5.81e-07 PASS
+[correctness] torch.float32 N=2048 causal=True max_err=7.15e-07 PASS
+[correctness] torch.bfloat16 N=127 causal=False max_err=8.58e-03 PASS
+[correctness] torch.bfloat16 N=127 causal=True max_err=1.80e-02 PASS
+[correctness] torch.bfloat16 N=512 causal=False max_err=3.63e-03 PASS
+[correctness] torch.bfloat16 N=512 causal=True max_err=1.60e-02 PASS
+[correctness] torch.bfloat16 N=2048 causal=False max_err=4.49e-03 PASS
+[correctness] torch.bfloat16 N=2048 causal=True max_err=1.92e-02 PASS
+[correctness] torch.float16 N=127 causal=False max_err=1.04e-03 PASS
+[correctness] torch.float16 N=127 causal=True max_err=2.58e-03 PASS
+[correctness] torch.float16 N=512 causal=False max_err=8.63e-04 PASS
+[correctness] torch.float16 N=512 causal=True max_err=1.83e-03 PASS
+[correctness] torch.float16 N=2048 causal=False max_err=4.55e-04 PASS
+[correctness] torch.float16 N=2048 causal=True max_err=2.39e-03 PASS
+triton  bf16 B=1 N= 1024 fwd=0.048ms bwd=0.166ms fwdMiB=1
+math    bf16 B=1 N= 1024 fwd=1.571ms bwd=1.092ms fwdMiB=84
+flex    bf16 B=1 N= 1024 fwd=0.059ms bwd=0.168ms fwdMiB=1
+triton  bf16 B=1 N= 2048 fwd=0.150ms bwd=0.520ms fwdMiB=2
+math    bf16 B=1 N= 2048 fwd=4.725ms bwd=4.088ms fwdMiB=320
+flex    bf16 B=1 N= 2048 fwd=0.167ms bwd=0.476ms fwdMiB=2
+triton  bf16 B=1 N= 4096 fwd=0.527ms bwd=1.913ms fwdMiB=4
+math    bf16 B=1 N= 4096 fwd=18.768ms bwd=16.229ms fwdMiB=1248
+flex    bf16 B=1 N= 4096 fwd=0.537ms bwd=1.759ms fwdMiB=4
+triton  bf16 B=1 N= 8192 fwd=1.965ms bwd=7.342ms fwdMiB=8
+math    bf16 B=1 N= 8192 fwd=74.441ms bwd=227.316ms fwdMiB=4928
+flex    bf16 B=1 N= 8192 fwd=1.918ms bwd=6.616ms fwdMiB=8
+triton  bf16 B=1 N=16384 fwd=7.662ms bwd=28.927ms fwdMiB=16
+math    bf16 B=1 N=16384 OOM
+flex    bf16 B=1 N=16384 fwd=7.189ms bwd=25.906ms fwdMiB=17
+triton  bf16 B=8 N= 1024 fwd=0.275ms bwd=1.070ms fwdMiB=8
+math    bf16 B=8 N= 1024 fwd=8.884ms bwd=8.443ms fwdMiB=644
+flex    bf16 B=8 N= 1024 fwd=0.281ms bwd=1.038ms fwdMiB=8
+triton  bf16 B=8 N= 2048 fwd=1.015ms bwd=3.877ms fwdMiB=16
+math    bf16 B=8 N= 2048 fwd=37.081ms bwd=32.616ms fwdMiB=2448
+flex    bf16 B=8 N= 2048 fwd=0.977ms bwd=3.608ms fwdMiB=17
+triton  bf16 B=8 N= 4096 fwd=3.904ms bwd=14.871ms fwdMiB=33
+math    bf16 B=8 N= 4096 fwd=708.335ms bwd=3002.607ms fwdMiB=9536
+flex    bf16 B=8 N= 4096 fwd=3.659ms bwd=13.655ms fwdMiB=34
+triton  bf16 B=8 N= 8192 fwd=15.339ms bwd=58.061ms fwdMiB=66
+math    bf16 B=8 N= 8192 OOM
+flex    bf16 B=8 N= 8192 fwd=14.120ms bwd=52.543ms fwdMiB=68
+triton  bf16 B=8 N=16384 fwd=60.792ms bwd=229.810ms fwdMiB=132
+math    bf16 B=8 N=16384 OOM
+flex    bf16 B=8 N=16384 fwd=55.597ms bwd=206.699ms fwdMiB=136
+triton  fp16 B=1 N= 1024 fwd=0.052ms bwd=0.197ms fwdMiB=1
+math    fp16 B=1 N= 1024 fwd=1.150ms bwd=1.098ms fwdMiB=84
+flex    fp16 B=1 N= 1024 fwd=0.060ms bwd=0.168ms fwdMiB=1
+triton  fp16 B=1 N= 2048 fwd=0.151ms bwd=0.523ms fwdMiB=2
+math    fp16 B=1 N= 2048 fwd=4.736ms bwd=4.112ms fwdMiB=320
+flex    fp16 B=1 N= 2048 fwd=0.168ms bwd=0.478ms fwdMiB=2
+triton  fp16 B=1 N= 4096 fwd=0.530ms bwd=1.916ms fwdMiB=4
+math    fp16 B=1 N= 4096 fwd=18.811ms bwd=16.303ms fwdMiB=1248
+flex    fp16 B=1 N= 4096 fwd=0.539ms bwd=1.756ms fwdMiB=4
+triton  fp16 B=1 N= 8192 fwd=1.980ms bwd=7.407ms fwdMiB=8
+math    fp16 B=1 N= 8192 fwd=74.650ms bwd=193.732ms fwdMiB=4928
+flex    fp16 B=1 N= 8192 fwd=1.931ms bwd=6.683ms fwdMiB=8
+triton  fp16 B=1 N=16384 fwd=7.745ms bwd=29.052ms fwdMiB=16
+math    fp16 B=1 N=16384 OOM
+flex    fp16 B=1 N=16384 fwd=7.213ms bwd=26.051ms fwdMiB=17
+triton  fp16 B=8 N= 1024 fwd=0.276ms bwd=1.070ms fwdMiB=8
+math    fp16 B=8 N= 1024 fwd=8.885ms bwd=8.459ms fwdMiB=644
+flex    fp16 B=8 N= 1024 fwd=0.283ms bwd=1.040ms fwdMiB=8
+triton  fp16 B=8 N= 2048 fwd=1.021ms bwd=3.893ms fwdMiB=16
+math    fp16 B=8 N= 2048 fwd=37.099ms bwd=32.687ms fwdMiB=2448
+flex    fp16 B=8 N= 2048 fwd=0.979ms bwd=3.581ms fwdMiB=17
+triton  fp16 B=8 N= 4096 fwd=3.944ms bwd=14.962ms fwdMiB=33
+math    fp16 B=8 N= 4096 fwd=673.235ms bwd=2915.010ms fwdMiB=9536
+flex    fp16 B=8 N= 4096 fwd=3.656ms bwd=13.583ms fwdMiB=34
+triton  fp16 B=8 N= 8192 fwd=15.502ms bwd=58.557ms fwdMiB=66
+math    fp16 B=8 N= 8192 OOM
+flex    fp16 B=8 N= 8192 fwd=14.276ms bwd=52.898ms fwdMiB=68
+triton  fp16 B=8 N=16384 fwd=61.689ms bwd=233.269ms fwdMiB=132
+math    fp16 B=8 N=16384 OOM
+flex    fp16 B=8 N=16384 fwd=55.694ms bwd=208.387ms fwdMiB=136
+# Summary
+
+- bf16 B=1 flex: training-memory exponent p = 1.00
+- bf16 B=1 math: training-memory exponent p = 1.98
+- bf16 B=1 triton: training-memory exponent p = 1.00
+- bf16 B=1 N=1024: fwd speedup vs math 32.57x, bwd 6.56x
+- bf16 B=1 N=2048: fwd speedup vs math 31.55x, bwd 7.86x
+- bf16 B=1 N=4096: fwd speedup vs math 35.58x, bwd 8.48x
+- bf16 B=1 N=8192: fwd speedup vs math 37.88x, bwd 30.96x
+- bf16 B=8 flex: training-memory exponent p = 1.00
+- bf16 B=8 math: training-memory exponent p = 1.97
+- bf16 B=8 triton: training-memory exponent p = 1.00
+- bf16 B=8 N=1024: fwd speedup vs math 32.27x, bwd 7.89x
+- bf16 B=8 N=2048: fwd speedup vs math 36.54x, bwd 8.41x
+- bf16 B=8 N=4096: fwd speedup vs math 181.44x, bwd 201.90x
+- fp16 B=1 flex: training-memory exponent p = 1.00
+- fp16 B=1 math: training-memory exponent p = 1.98
+- fp16 B=1 triton: training-memory exponent p = 1.00
+- fp16 B=1 N=1024: fwd speedup vs math 22.17x, bwd 5.58x
+- fp16 B=1 N=2048: fwd speedup vs math 31.44x, bwd 7.87x
+- fp16 B=1 N=4096: fwd speedup vs math 35.49x, bwd 8.51x
+- fp16 B=1 N=8192: fwd speedup vs math 37.70x, bwd 26.15x
+- fp16 B=8 flex: training-memory exponent p = 1.00
+- fp16 B=8 math: training-memory exponent p = 1.97
+- fp16 B=8 triton: training-memory exponent p = 1.00
+- fp16 B=8 N=1024: fwd speedup vs math 32.19x, bwd 7.90x
+- fp16 B=8 N=2048: fwd speedup vs math 36.33x, bwd 8.40x
+- fp16 B=8 N=4096: fwd speedup vs math 170.69x, bwd 194.83x

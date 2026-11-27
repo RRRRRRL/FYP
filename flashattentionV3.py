@@ -6,6 +6,8 @@ import torch
 import torch.nn.functional as F
 import triton
 import triton.language as tl
+import torch._functorch.config as functorch_config
+functorch_config.donated_buffer = False
 from torch.nn.attention import sdpa_kernel, SDPBackend
 
 MIB = 1024 ** 2
@@ -212,7 +214,12 @@ def get_baselines():
         impls["flash2"] = f"unavailable: {type(e).__name__}: {e}"
     try:
         from torch.nn.attention.flex_attention import flex_attention, create_block_mask
-        compiled = torch.compile(flex_attention)
+        import torch._dynamo
+        try:
+            torch._dynamo.config.cache_size_limit = 64
+        except Exception:
+            pass
+        compiled = torch.compile(flex_attention, dynamic=False)
         cache = {}
 
         def flex(q, k, v, causal):
@@ -241,8 +248,8 @@ def correctness(args, out_dir):
                 mk = lambda: torch.randn(2, 4, N, args.head_dim, device="cuda", generator=g)
                 q0, k0, v0 = mk(), mk(), mk()
                 w = torch.randn_like(q0)
-                a = [t.to(dtype).requires_grad_() for t in (q0, k0, v0)]
-                b = [t.float().requires_grad_() for t in (q0, k0, v0)]
+                a = [t.detach().clone().to(dtype).requires_grad_() for t in (q0, k0, v0)]
+                b = [t.detach().clone().float().requires_grad_() for t in (q0, k0, v0)]
                 oa = triton_attn(*a, causal)
                 ob = math_attn(*b, causal)
                 (oa.float() * w).sum().backward()

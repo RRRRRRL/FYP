@@ -1,0 +1,34 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "capability": "12.0",
+  "total_vram_mib": 8150,
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "triton": "3.6.0",
+  "python": "3.14.4",
+  "args": {
+    "seqs": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384
+    ],
+    "dtypes": [
+      "bf16",
+      "fp16"
+    ],
+    "batches": [
+      1,
+      8
+    ],
+    "heads": 8,
+    "head_dim": 64,
+    "warmup": 10,
+    "reps": 100,
+    "causal": true,
+    "quick": false,
+    "skip_correctness": false,
+    "out": "results/v3_run1"
+  }
+}
