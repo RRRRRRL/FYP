@@ -7,8 +7,8 @@ evaluated against PyTorch baselines on an NVIDIA GeForce RTX 5060 (8 GiB).
 
 - `flashattentionV3.py` is the current implementation and benchmark. Use it for all results.
 - `flashattention.py` (forward only) and `flashattentionV2.py` are earlier versions.
-- `Result/` holds V2 output. Its memory figures for 8,192 tokens exceed the GPU's capacity,
-  so they are NOT valid. V3 results in `results/` replace them.
+- `ResultV1_V2/` holds V2 output. Its memory figures for 8,192 tokens exceed the GPU's capacity,
+  so they are NOT valid. V3 results in `ResultV3/` replace them.
 
 ## Environment used
 
@@ -39,16 +39,16 @@ Notes:
 
 ```bash
 # Correctness (FP32/BF16/FP16, N = 127, 512, 2048, causal and non-causal) + full sweep
-python -u flashattentionV3.py --out results/v3_run1
+python -u flashattentionV3.py --out ResultV3/v3_run1
 
 # PyTorch flash baseline only
-python -u flashattentionV3.py --skip-correctness --only sdpa_flash --out results/v3_sdpa
+python -u flashattentionV3.py --skip-correctness --only sdpa_flash --out ResultV3/v3_sdpa
 ```
 
 Settings: causal attention, 8 heads, head dimension 64, N = 1,024 to 16,384, batch 1 and 8,
 BF16 and FP16, 10 warm-up and 100 timed runs.
 
-## Results (`results/`)
+## Results (`ResultV3/`)
 
 | Folder | Contents |
 |---|---|
@@ -71,9 +71,10 @@ BF16 and FP16, 10 warm-up and 100 timed runs.
 ### Limitations
 
 - Only causal attention with 8 heads and head dimension 64 was benchmarked.
-- Math-baseline rows whose `train_peak_mib` exceeds about 8,000 MiB (B=1, N=8,192; B=8, N=4,096)
-  are not valid measurements: the peak is above the physical VRAM, and times are inflated, probably
-  by WSL spilling into system memory. Do not quote speedups from those rows.
+- Four math-baseline rows (B=1, N=8,192 and B=8, N=4,096; bf16 and fp16) report memory peaks above
+  the GPU's 8,151 MiB and have inflated times, probably from WSL spilling into system memory.
+  They are not valid measurements. See [`ResultV3/v3_run1/INVALID_ROWS.md`](ResultV3/v3_run1/INVALID_ROWS.md).
+  Do not quote speedups from them.
 - Results come from one machine and one run each; the 100-run averages were not repeated.
 - The backward pass uses two kernels (dK/dV and dQ) and recomputes scores twice, which probably
   explains the gap to PyTorch's fused flash backward. This is untested.
