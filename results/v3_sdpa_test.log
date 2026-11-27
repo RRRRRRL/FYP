@@ -1,0 +1,20 @@
+GPU: NVIDIA GeForce RTX 5060, 8150 MiB
+triton  bf16 B=1 N= 1024 fwd=0.050ms bwd=0.169ms fwdMiB=1
+math    bf16 B=1 N= 1024 fwd=1.154ms bwd=1.099ms fwdMiB=84
+sdpa_flash bf16 B=1 N= 1024 fwd=0.057ms bwd=0.140ms fwdMiB=1
+flex    bf16 B=1 N= 1024 fwd=0.059ms bwd=0.684ms fwdMiB=1
+triton  bf16 B=1 N= 4096 fwd=0.529ms bwd=1.913ms fwdMiB=4
+math    bf16 B=1 N= 4096 fwd=18.758ms bwd=16.224ms fwdMiB=1248
+sdpa_flash bf16 B=1 N= 4096 fwd=0.524ms bwd=1.236ms fwdMiB=4
+flex    bf16 B=1 N= 4096 fwd=0.537ms bwd=1.749ms fwdMiB=4
+triton  bf16 B=1 N=16384 fwd=7.620ms bwd=29.114ms fwdMiB=16
+math    bf16 B=1 N=16384 OOM
+sdpa_flash bf16 B=1 N=16384 fwd=7.083ms bwd=17.658ms fwdMiB=17
+flex    bf16 B=1 N=16384 fwd=7.146ms bwd=25.903ms fwdMiB=17
+# Summary
+
+- bf16 B=1 flex: training-memory exponent p = 1.00
+- bf16 B=1 sdpa_flash: training-memory exponent p = 1.00
+- bf16 B=1 triton: training-memory exponent p = 1.00
+- bf16 B=1 N=1024: fwd speedup vs math 23.15x, bwd 6.51x
+- bf16 B=1 N=4096: fwd speedup vs math 35.46x, bwd 8.48x

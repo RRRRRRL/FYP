@@ -199,19 +199,14 @@ def triton_attn(q, k, v, causal):
 def math_attn(q, k, v, causal):
     with sdpa_kernel(SDPBackend.MATH):
         return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+    
+def sdpa_flash(q, k, v, causal):
+    with sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+        return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
 
 
 def get_baselines():
-    impls = {"triton": triton_attn, "math": math_attn}
-    try:
-        from flash_attn import flash_attn_func
-
-        def fa2(q, k, v, causal):
-            return flash_attn_func(q.transpose(1, 2), k.transpose(1, 2),
-                                   v.transpose(1, 2), causal=causal).transpose(1, 2)
-        impls["flash2"] = fa2
-    except Exception as e:
-        impls["flash2"] = f"unavailable: {type(e).__name__}: {e}"
+    impls = {"triton": triton_attn, "math": math_attn, "sdpa_flash": sdpa_flash}
     try:
         from torch.nn.attention.flex_attention import flex_attention, create_block_mask
         import torch._dynamo
